@@ -2,6 +2,7 @@ import AppKit
 import Common
 
 @MainActor private var workspaceNameToWorkspace: [String: Workspace] = [:]
+@MainActor private var workspaceNameToNormalizationMode: [String: NormalizationMode] = [:]
 
 @MainActor private var screenPointToPrevVisibleWorkspace: [CGPoint: String] = [:]
 @MainActor private var screenPointToVisibleWorkspace: [CGPoint: Workspace] = [:]
@@ -101,9 +102,24 @@ final class Workspace: TreeNode, NonLeafTreeNodeObject, Hashable, Comparable {
     nonisolated func hash(into hasher: inout Hasher) { hasher.combine(name) }
 }
 
+@MainActor
+func resetWorkspaceNormalizationModes() {
+    workspaceNameToNormalizationMode = [:]
+}
+
 extension Workspace {
     @MainActor
     var isVisible: Bool { visibleWorkspaceToScreenPoint.keys.contains(self) }
+    @MainActor
+    var normalizationMode: NormalizationMode {
+        get { workspaceNameToNormalizationMode[name] ?? .none }
+        set {
+            switch newValue {
+                case .none: workspaceNameToNormalizationMode.removeValue(forKey: name)
+                case .bsp: workspaceNameToNormalizationMode[name] = newValue
+            }
+        }
+    }
     @MainActor
     var workspaceMonitor: Monitor {
         forceAssignedMonitor

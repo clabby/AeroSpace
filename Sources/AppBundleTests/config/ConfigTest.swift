@@ -215,6 +215,13 @@ final class ConfigTest: XCTestCase {
         XCTAssertTrue(parseCommand("move-workspace-to-display --wrap-around next").cmdOrNil is MoveWorkspaceToMonitorCommand)
     }
 
+    func testNormalizationCommandParsing() {
+        let command = parseCommand("normalization --workspace main bsp").cmdOrNil
+        XCTAssertTrue(command is NormalizationCommand)
+        assertEquals((command as! NormalizationCommand).args.workspaceName?.raw, "main")
+        assertEquals((command as! NormalizationCommand).args.mode.val, .bsp)
+    }
+
     func testParseTiles() {
         let command = parseCommand("layout tiles h_tiles v_tiles list h_list v_list").cmdOrNil
         XCTAssertTrue(command is LayoutCommand)

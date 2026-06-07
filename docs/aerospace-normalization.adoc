@@ -1,0 +1,39 @@
+= aerospace-normalization(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-normalization
+// tag::purpose[]
+:manpurpose: Set persistent workspace normalization
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace normalization [-h|--help] [--workspace <workspace>] (bsp|none)
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+`bsp` rebuilds the workspace tiling tree into binary split containers and keeps applying that normalization when the workspace model changes.
+
+`none` disables persistent workspace normalization.
+
+Floating windows are not changed by this command.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--workspace <workspace>::
+include::./util/workspace-flag-desc.adoc[]
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]
