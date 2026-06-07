@@ -68,4 +68,40 @@ final class NormalizationCommandTest: XCTestCase {
 
         assertEquals(workspace.rootTilingContainer.layoutDescription, .h_tiles([.window(1), .window(2), .window(3)]))
     }
+
+    func testConfigCanSetDefaultBspForWorkspace() {
+        let workspace = Workspace.get(byName: name)
+        config.workspaceToNormalization = [name: .bsp]
+        workspace.rootTilingContainer.apply {
+            TestWindow.new(id: 1, parent: $0)
+            TestWindow.new(id: 2, parent: $0)
+            TestWindow.new(id: 3, parent: $0)
+        }
+
+        refreshModel()
+
+        assertEquals(
+            workspace.rootTilingContainer.layoutDescription,
+            .h_tiles([
+                .window(1),
+                .v_tiles([.window(2), .window(3)]),
+            ]),
+        )
+    }
+
+    func testCommandCanOverrideConfiguredDefaultBsp() async throws {
+        let workspace = Workspace.get(byName: name)
+        assertEquals(workspace.focusWorkspace(), true)
+        config.workspaceToNormalization = [name: .bsp]
+
+        try await NormalizationCommand(args: NormalizationCmdArgs(rawArgs: [], mode: .none)).run(.defaultEnv, .emptyStdin)
+        workspace.rootTilingContainer.apply {
+            TestWindow.new(id: 1, parent: $0)
+            TestWindow.new(id: 2, parent: $0)
+            TestWindow.new(id: 3, parent: $0)
+        }
+        refreshModel()
+
+        assertEquals(workspace.rootTilingContainer.layoutDescription, .h_tiles([.window(1), .window(2), .window(3)]))
+    }
 }

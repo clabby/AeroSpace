@@ -112,10 +112,10 @@ extension Workspace {
     var isVisible: Bool { visibleWorkspaceToScreenPoint.keys.contains(self) }
     @MainActor
     var normalizationMode: NormalizationMode {
-        get { workspaceNameToNormalizationMode[name] ?? .none }
+        get { workspaceNameToNormalizationMode[name] ?? config.workspaceToNormalization[name] ?? .none }
         set {
             switch newValue {
-                case .none: workspaceNameToNormalizationMode.removeValue(forKey: name)
+                case .none: workspaceNameToNormalizationMode[name] = newValue
                 case .bsp: workspaceNameToNormalizationMode[name] = newValue
             }
         }

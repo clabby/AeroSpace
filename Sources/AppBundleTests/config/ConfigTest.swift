@@ -293,6 +293,26 @@ final class ConfigTest: XCTestCase {
         assertEquals([:], defaultConfig.workspaceToMonitorForceAssignment)
     }
 
+    func testParseWorkspaceToNormalization() {
+        let (parsed, errors) = parseConfig(
+            """
+            [workspace-to-normalization]
+                code = 'bsp'
+                chat = 'none'
+                bad = 'columns'
+                numeric = 1
+            """,
+        )
+        assertEquals(parsed.workspaceToNormalization["code"], .bsp)
+        assertEquals(parsed.workspaceToNormalization["chat"], NormalizationMode.none)
+        assertEquals(parsed.workspaceToNormalization["bad"], nil)
+        assertEquals(parsed.workspaceToNormalization["numeric"], nil)
+        assertEquals([
+            "workspace-to-normalization.bad: Can't parse normalization 'columns'. Possible values: (bsp|none)",
+            "workspace-to-normalization.numeric: Expected type is 'string'. But actual type is 'int'",
+        ], errors)
+    }
+
     func testParseOnWindowDetected() {
         let (parsed, errors) = parseConfig(
             """
