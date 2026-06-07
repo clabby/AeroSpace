@@ -14,6 +14,7 @@ final class NormalizationCommandTest: XCTestCase {
             TestWindow.new(id: 2, parent: $0)
             TestWindow.new(id: 3, parent: $0)
             TestWindow.new(id: 4, parent: $0)
+            TestWindow.new(id: 5, parent: $0)
         }
 
         try await NormalizationCommand(args: NormalizationCmdArgs(rawArgs: [], mode: .bsp)).run(.defaultEnv, .emptyStdin)
@@ -21,8 +22,14 @@ final class NormalizationCommandTest: XCTestCase {
         assertEquals(
             workspace.rootTilingContainer.layoutDescription,
             .h_tiles([
-                .v_tiles([.window(1), .window(2)]),
-                .v_tiles([.window(3), .window(4)]),
+                .window(1),
+                .v_tiles([
+                    .window(2),
+                    .h_tiles([
+                        .window(3),
+                        .v_tiles([.window(4), .window(5)]),
+                    ]),
+                ]),
             ]),
         )
     }

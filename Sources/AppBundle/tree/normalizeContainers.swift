@@ -63,9 +63,8 @@ extension TilingContainer {
             return
         }
 
-        let split = windows.count / 2
-        bindBspBranch(Array(windows[..<split]), orientation: orientation.opposite)
-        bindBspBranch(Array(windows[split...]), orientation: orientation.opposite)
+        windows[0].bind(to: self, adaptiveWeight: 1, index: INDEX_BIND_LAST)
+        bindBspBranch(Array(windows.dropFirst()), orientation: orientation.opposite)
     }
 
     @MainActor private func bindBspBranch(_ windows: [Window], orientation: Orientation) {
